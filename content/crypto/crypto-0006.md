@@ -22,7 +22,7 @@ Trivy reports an X.509 certificate whose signature algorithm identifies MD2, MD4
 
 ## Impact
 
-MD4 and MD5 have practical collision attacks. Known attacks on MD2 are not practical yet, but MD2 is not one-way, and RFC 6149 says it must not be used for digital signatures. RFC 6150 moved MD4 to Historic, and RFC 6151 says MD5 must not be used for digital signatures. The CA/Browser Forum Baseline Requirements do not allow these hashes in certificates. With a collision, an attacker can get the issuer to sign one certificate and reuse the signature on another certificate with different content. A certificate's impact depends on how it is used and trusted; finding it in an image does not establish that an application uses it.
+MD4 and MD5 have practical collision attacks. Known attacks on MD2 are not practical yet, but MD2 is not one-way, and RFC 6149 says it must not be used for digital signatures. RFC 6150 moved MD4 to Historic, and RFC 6151 says MD5 must not be used for digital signatures. The CA/Browser Forum Baseline Requirements do not allow these hashes in publicly trusted TLS server certificates. With a collision, an attacker can get the issuer to sign one certificate and reuse the signature on another certificate with different content. A certificate's impact depends on how it is used and trusted; finding it in an image does not establish that an application uses it.
 
 ## Recommended actions
 
@@ -43,4 +43,4 @@ An MD2, MD4 or MD5 fingerprint or a separate use of these hashes elsewhere in a 
 - [RFC 6151: Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms](https://www.rfc-editor.org/rfc/rfc6151)
 - [RFC 6149: MD2 to Historic Status](https://www.rfc-editor.org/rfc/rfc6149)
 - [RFC 6150: MD4 to Historic Status](https://www.rfc-editor.org/rfc/rfc6150)
-- [CA/Browser Forum Baseline Requirements, Section 7.1.3.2](https://cabforum.org/working-groups/server/baseline-requirements/documents/)
+- [CA/Browser Forum Baseline Requirements, Section 7.1.3.2](https://cabforum.org/working-groups/server/baseline-requirements/requirements/#7132-signature-algorithmidentifier)
